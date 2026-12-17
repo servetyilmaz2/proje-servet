@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pusula | İletişim Yönetim Merkezi</title>
+    <meta name="theme-color" content="#08090c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Pusula" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pusula-192.png" />
+    <link rel="apple-touch-icon" href="./pusula-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Pusula ana sayfa">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" />
+            <path d="m21.5 10.5-4 9-9 4 4-9 9-4Z" />
+            <circle class="brand-mark-center" cx="16" cy="16" r="1.3" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>Pusula</strong><small>İLETİŞİM PLATFORMU</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Ana menü">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Genel Bakış</span>
+        </button>
+        <button class="nav-item" data-view="campaigns">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2l14 5V6L3 11Zm14 3.2V9.8l3-1.1v7.6l-3-1.1ZM6.5 14l3 1v3.5a2 2 0 0 1-4 0v-2.7l1-1.8Z"/></svg>
+          <span>Kampanyalar</span>
+          <b class="count" id="campaignCount">4</b>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+          <span>Takvim</span>
+        </button>
+        <button class="nav-item" data-view="press">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4V3Zm4 4h8M8 11h8M8 15h5"/></svg>
+          <span>Basın Merkezi</span>
+        </button>
+        <button class="nav-item" data-view="crises">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4L12 3Zm0 5v5m0 3v.1"/></svg>
+          <span>Kriz Takibi</span>
+          <b class="alert-dot"></b>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l2 2 4-5M5 3h14v18H5V3Z"/></svg>
+          <span>Görevler</span>
+        </button>
+        <button class="nav-item" data-view="approvals">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Zm-3 9 2 2 4-5"/></svg>
+          <span>İçerik Onayı</span>
+          <b class="count" id="approvalCount">3</b>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-3.5 1.6-1.3-1.8-3.2-2.1.7a8 8 0 0 0-2-1.2L15 5h-6l-.3 2a8 8 0 0 0-2 1.2l-2.1-.7-1.8 3.2L4.4 12l-1.6 1.3 1.8 3.2 2.1-.7a8 8 0 0 0 2 1.2l.3 2h6l.3-2a8 8 0 0 0 2-1.2l2.1.7 1.8-3.2Z"/></svg>
+          <span>Ayarlar</span>
+        </button>
+        <button class="profile" type="button">
+          <span class="avatar" id="profileAvatar">AC</span>
+          <span class="profile-copy"><strong id="profileName">Ayşe Çelik</strong><small>İletişim Uzmanı</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Menüyü aç" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <p class="eyebrow" id="dateLabel">14 Aralık 2026</p>
+            <h1 id="pageTitle">Günaydın, Ayşe</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Temayı değiştir" title="Açık/Koyu tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1-.2-2-.5-2.8A7 7 0 0 1 12 3Z"/></svg>
+          </button>
+          <button class="icon-button" id="notificationButton" aria-label="Bildirimler">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="primary-button" id="newCampaignButton">
+            <span>+</span> Yeni Kampanya
+          </button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="M3 11v2l14 5V6l-14 5Zm14 3.2V9.8l4-1.5v7.4l-4-1.5Z"/></svg></div>
+            <div><p>Aktif Kampanya</p><strong id="activeCampaignStat">4</strong><small class="positive">↑ 2 bu ay</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7"/></svg></div>
+            <div><p>Toplam Erişim</p><strong>284K</strong><small class="positive">↑ %18,4</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M12 3v18m5-15H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div><p>Kampanya Bütçesi</p><strong id="campaignBudgetStat">₺68.500</strong><small>Toplam planlanan bütçe</small></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon coral"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Zm0 5v5m0 3v.1"/></svg></div>
+            <div><p>Riskli Konular</p><strong id="riskStat">3</strong><small class="negative">Takip gerekli</small></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel performance-panel">
+            <div class="panel-header">
+              <div><p class="panel-kicker">SON 7 GÜN</p><h2>Kampanya Performansı</h2></div>
+              <select id="performancePeriod" aria-label="Performans dönemi">
+                <option value="7">Son 7 gün</option>
+                <option value="30">Son 30 gün</option>
+              </select>
+            </div>
+            <div class="chart-summary">
+              <strong id="reachValue">284.620</strong>
+              <span id="reachChange">↑ %18,4</span>
+            </div>
+            <div class="chart" id="performanceChart" aria-label="Kampanya performans grafiği"></div>
+          </article>
+
+          <article class="panel activity-panel">
+            <div class="panel-header"><div><p class="panel-kicker">CANLI AKIŞ</p><h2>Son Aktiviteler</h2></div></div>
+            <div class="activity-list" id="activityList"></div>
+          </article>
+
+          <article class="panel campaign-panel">
+            <div class="panel-header">
+              <div><p class="panel-kicker">PORTFÖY</p><h2>Aktif Kampanyalar</h2></div>
+              <button class="text-button" data-view-link="campaigns">Tümünü gör →</button>
+            </div>
+            <div class="campaign-list" id="dashboardCampaignList"></div>
+          </article>
+
+          <article class="panel assistant-panel">
+            <div class="assistant-head">
+              <div class="assistant-icon">AI</div>
+              <div><p class="panel-kicker">YEREL ASİSTAN</p><h2>Kriz Destek Asistanı</h2></div>
+              <span class="online"><i></i> Yerel</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="assistant-message">Merhaba! Olası bir kriz durumunu veya sosyal medya yorumlarını analiz edebilirim. Metni buraya yazabilirsin.</div>
+            </div>
+            <div class="quick-actions">
+              <button data-question="Son olaylara göre kriz riskini değerlendirebilir misin?">Risk özeti</button>
+              <button data-question="Bir kriz bildirimi için ilk 3 adımı yaz.">İlk müdahale</button>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" autocomplete="off" placeholder="Bir durum veya yorum yazın..." />
+              <button type="submit" aria-label="Gönder">↗</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="campaignsView" class="view">
+        <div class="campaign-summary-grid" id="campaignSummary"></div>
+        <div class="section-toolbar">
+          <div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="campaignSearch" placeholder="Ad, hedef veya kanal ara..." aria-label="Kampanya ara" /></div>
+          <div class="campaign-controls">
+            <select id="campaignFilter" aria-label="Kampanya durumuna göre filtrele"><option value="all">Tüm durumlar</option><option value="active">Aktif</option><option value="planned">Planlandı</option><option value="ended">Tamamlandı</option><option value="cancelled">İptal edildi</option><option value="failed">Başarısız oldu</option></select>
+            <select id="campaignSort" aria-label="Kampanyaları sırala"><option value="recent">En yeni</option><option value="name">Ada göre</option><option value="budget">Bütçeye göre</option><option value="progress">İlerlemeye göre</option></select>
+          </div>
+        </div>
+        <div class="campaign-cards" id="campaignCards"></div>
+      </section>
+
+      <section id="calendarView" class="view">
+        <div class="calendar-layout">
+          <article class="panel calendar-panel">
+            <div class="panel-header calendar-header">
+              <div><p class="panel-kicker" id="calendarPeriod">ARALIK 2026</p><h2>İçerik Takvimi</h2></div>
+              <div class="calendar-controls">
+                <button class="calendar-control" id="previousMonth" type="button" aria-label="Önceki ay">‹</button>
+                <button class="calendar-control today-button" id="todayButton" type="button">Bugün</button>
+                <button class="calendar-control" id="nextMonth" type="button" aria-label="Sonraki ay">›</button>
+                <button class="primary-button calendar-add" id="addCalendarEvent" type="button"><span>+</span> Etkinlik</button>
+              </div>
+            </div>
+            <div class="calendar" id="calendar"></div>
+          </article>
+          <article class="panel schedule-panel">
+            <div class="panel-header"><div><p class="panel-kicker" id="scheduleDate">14 ARALIK</p><h2>Günün Planı</h2></div></div>
+            <div id="todaySchedule" class="schedule-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pressView" class="view">
+        <div class="press-summary-grid" id="pressSummary"></div>
+        <div class="press-toolbar">
+          <div class="press-release-controls">
+            <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="releaseSearch" placeholder="Bülten ara..." aria-label="Bülten ara" /></div>
+            <select id="releaseFilter" aria-label="Bülten durumuna göre filtrele">
+              <option value="all">Tüm bültenler</option>
+              <option value="draft">Taslak</option>
+              <option value="review">Onay bekliyor</option>
+              <option value="published">Yayınlandı</option>
+            </select>
+          </div>
+          <button class="primary-button" id="newReleaseButton" type="button"><span>+</span> Yeni Bülten</button>
+        </div>
+        <p class="press-local-note">Yerel demo: durum değişiklikleri bu ekranda takip edilir; gerçek medya gönderimi yapılmaz.</p>
+        <div class="press-layout">
+          <article class="panel press-releases-panel">
+            <div class="panel-header"><div><p class="panel-kicker">İÇERİK YÖNETİMİ</p><h2>Basın Bültenleri</h2></div><span class="press-count" id="releaseCount"></span></div>
+            <div id="releaseList"></div>
+          </article>
+          <article class="panel media-list-panel">
+            <div class="panel-header media-panel-header"><div><p class="panel-kicker">İLETİŞİM AĞI</p><h2>Medya Listesi</h2></div><button class="secondary-button media-add-button" id="newMediaContactButton" type="button">+ Medya Ekle</button></div>
+            <div class="media-search"><div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="mediaSearch" placeholder="Kuruluş, uzmanlık veya şehir ara..." aria-label="Medya listesinde ara" /></div></div>
+            <div id="mediaList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="crisesView" class="view">
+        <div class="crisis-summary">
+          <article class="risk-card high"><span>Yüksek Risk</span><strong id="highRiskCount">1</strong><p>Hemen aksiyon</p></article>
+          <article class="risk-card medium"><span>Orta Risk</span><strong id="mediumRiskCount">2</strong><p>İzlemeyi sürdür</p></article>
+          <article class="risk-card low"><span>Düşük Risk</span><strong id="lowRiskCount">1</strong><p>Kontrol altında</p></article>
+        </div>
+        <div class="crisis-analyzer panel">
+          <div class="panel-header"><div><p class="panel-kicker">DUYGU VE RİSK MOTORU</p><h2>Metin Analizi</h2></div><span class="online"><i></i> Yerel</span></div>
+          <div class="analyzer-grid">
+            <textarea id="crisisText" rows="5" placeholder="Analiz etmek istediğiniz sosyal medya yorumu veya haber metnini yazın..."></textarea>
+            <div class="risk-score" id="riskScore"><span>Bekleniyor</span><strong>--</strong><small>Risk puanı</small></div>
+          </div>
+          <div class="analysis-result" id="analysisResult"></div>
+          <button class="primary-button" id="analyzeTextButton">Metni Analiz Et</button>
+        </div>
+        <div class="crisis-toolbar">
+          <div class="crisis-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="crisisSearch" placeholder="Kriz başlığı veya kanal ara..." /></div>
+          <select id="crisisFilter" aria-label="Risk seviyesine göre filtrele">
+            <option value="Tümü">Tüm risk seviyeleri</option>
+            <option value="Yüksek">Yüksek risk</option>
+            <option value="Orta">Orta risk</option>
+            <option value="Düşük">Düşük risk</option>
+          </select>
+          <select id="crisisSort" aria-label="Sıralama">
+            <option value="risk">Riske göre</option>
+            <option value="mentions">İnteraksiyona göre</option>
+            <option value="recent">En yeni</option>
+          </select>
+        </div>
+        <div class="crisis-workspace">
+          <article class="panel crisis-list-panel">
+            <div class="panel-header"><div><p class="panel-kicker">CANLI İZLEME</p><h2>Olası Krizler</h2></div><button class="text-button" id="analyzeButton">Asistana sor</button></div>
+            <div class="crisis-table" id="crisisTable"></div>
+          </article>
+          <article class="panel crisis-detail-panel" id="crisisDetail"></article>
+        </div>
+      </section>
+
+      <section id="tasksView" class="view">
+        <div class="section-toolbar">
+          <div><p class="panel-kicker">EKİP ÇALIŞMASI</p><h2>Görevler</h2></div>
+          <button class="primary-button" id="newTaskButton"><span>+</span> Yeni Görev</button>
+        </div>
+        <div class="task-summary">
+          <article><span>Toplam</span><strong id="taskTotal">5</strong></article>
+          <article><span>Devam Eden</span><strong id="taskDoing">2</strong></article>
+          <article><span>Tamamlanan</span><strong id="taskDone">1</strong></article>
+        </div>
+        <article class="panel task-panel"><div id="taskList"></div></article>
+      </section>
+
+      <section id="approvalsView" class="view">
+        <div class="section-toolbar">
+          <div><p class="panel-kicker">YAYIN ÖNCESİ</p><h2>İçerik Onayı</h2></div>
+          <span class="approval-info" id="approvalInfo">3 içerik bekliyor</span>
+        </div>
+        <div class="approval-grid" id="approvalGrid"></div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <article class="panel settings-panel">
+          <h2>Yerel Sistem Ayarları</h2>
+          <label>Kullanıcı adı
+            <input id="profileNameInput" maxlength="50" value="Ayşe Çelik" placeholder="Adınızı ve soyadınızı yazın" />
+          </label>
+          <label>Kuruluş adı <input value="Ankara İletişim Vakfı" /></label>
+          <label>Asistan modu <select><option>Yerel anahtar kelime analizi</option></select></label>
+          <label>Tema
+            <select id="themeSelect"><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select>
+          </label>
+          <label class="switch-row"><span><strong>Bildirimleri aç</strong><small>Olası yüksek risklerde göster</small></span><input type="checkbox" checked /></label>
+          <div class="install-app-card">
+            <div><strong>Pusula'yı cihazına ekle</strong><small>Telefon, tablet veya bilgisayarda uygulama gibi aç.</small></div>
+            <button class="primary-button" id="installAppButton" type="button" hidden>Yükle</button>
+          </div>
+          <p class="install-help" id="installHelp">iPhone/iPad: Paylaş menüsünden “Ana Ekrana Ekle”yi seç. Android ve masaüstünde tarayıcı menüsündeki yükleme seçeneğini kullanabilirsin.</p>
+          <p class="install-help">Telefon, tablet ve bilgisayarda aynı adresten kullanmak için HTTPS üzerinde yayımlanması gerekir. Bu demo kayıtları cihazlar arasında eşitlemez.</p>
+          <p class="install-status" id="installStatus" role="status">Uygulama çevrimdışı kullanıma hazırlandığında burada bilgi görünür.</p>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="campaignModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <div class="modal-header"><div><p class="panel-kicker">YENİ PROJE</p><h2 id="modalTitle">Kampanya Oluştur</h2></div><button class="modal-close" id="closeCampaignModal" aria-label="Kapat">×</button></div>
+        <form id="campaignForm">
+          <label>Kampanya adı<input name="name" required placeholder="Örn. Bahar Etkinliği" /></label>
+          <label>Kampanya hedefi<input name="goal" required maxlength="80" placeholder="Örn. Etkinlik katılımını artırmak" /></label>
+          <label>İletişim kanalı
+            <select name="channel" required>
+              <option value="Çoklu kanal">Çoklu kanal</option>
+              <option value="Instagram">Instagram</option>
+              <option value="X / Twitter">X / Twitter</option>
+              <option value="Basın">Basın</option>
+              <option value="LinkedIn">LinkedIn</option>
+            </select>
+          </label>
+          <div class="form-grid">
+            <label>Bütçe (₺)<input name="budget" type="number" min="0" required placeholder="25000" /></label>
+            <label>Başlangıç<input name="start" type="date" required /></label>
+          </div>
+          <label>Kısa açıklama<textarea name="description" rows="3" required placeholder="Kampanya hedefini açıklayın"></textarea></label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelCampaignModal">İptal</button><button type="submit" class="primary-button">Kampanyayı Oluştur</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="releaseModal" role="dialog" aria-modal="true" aria-labelledby="releaseModalTitle">
+      <div class="modal">
+        <div class="modal-header"><div><p class="panel-kicker">BASIN MERKEZİ</p><h2 id="releaseModalTitle">Yeni Basın Bülteni</h2></div><button class="modal-close" id="closeReleaseModal" type="button" aria-label="Kapat">×</button></div>
+        <form id="releaseForm">
+          <label>Bülten başlığı<input name="title" required maxlength="100" placeholder="Örn. Bahar etkinlikleri takvimi açıklandı" /></label>
+          <div class="form-grid">
+            <label>Kategori
+              <select name="category" required>
+                <option value="Duyuru">Duyuru</option>
+                <option value="Kampanya">Kampanya</option>
+                <option value="Etkinlik">Etkinlik</option>
+                <option value="Kurumsal">Kurumsal</option>
+              </select>
+            </label>
+            <label>Yayın tarihi<input name="date" type="date" required /></label>
+          </div>
+          <label>Kısa özet<textarea name="summary" rows="2" required maxlength="180" placeholder="Bültenin temel mesajını bir-iki cümlede yazın"></textarea></label>
+          <label>Bülten metni<textarea name="content" rows="5" required placeholder="Basın bülteninin tam metnini yazın"></textarea></label>
+          <label>Başlangıç durumu
+            <select name="status"><option value="draft">Taslak olarak kaydet</option><option value="review">Onaya gönder</option></select>
+          </label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelReleaseModal">İptal</button><button type="submit" class="primary-button">Bülteni Kaydet</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="mediaContactModal" role="dialog" aria-modal="true" aria-labelledby="mediaContactModalTitle">
+      <div class="modal">
+        <div class="modal-header"><div><p class="panel-kicker">MEDYA LİSTESİ</p><h2 id="mediaContactModalTitle">Medya Kuruluşu Ekle</h2></div><button class="modal-close" id="closeMediaContactModal" type="button" aria-label="Kapat">×</button></div>
+        <form id="mediaContactForm">
+          <label>Kuruluş adı<input name="name" required maxlength="80" placeholder="Örn. Kent Haber" /></label>
+          <div class="form-grid">
+            <label>Kuruluş türü
+              <select name="type" required>
+                <option value="Haber Ajansı">Haber Ajansı</option>
+                <option value="Televizyon">Televizyon</option>
+                <option value="Gazete">Gazete</option>
+                <option value="Dijital">Dijital</option>
+                <option value="Radyo">Radyo</option>
+              </select>
+            </label>
+            <label>Şehir<input name="city" required maxlength="40" placeholder="Örn. Ankara" /></label>
+          </div>
+          <label>Uzmanlık alanı<input name="focus" required maxlength="60" placeholder="Örn. Eğitim · Kültür" /></label>
+          <label>İletişim kişisi / unvan<input name="role" maxlength="60" placeholder="Örn. Haber editörü (isteğe bağlı)" /></label>
+          <label>E-posta<input name="email" type="email" maxlength="100" placeholder="ornek@kurum.com (isteğe bağlı)" /></label>
+          <div class="modal-actions"><button type="button" class="secondary-button" id="cancelMediaContactModal">İptal</button><button type="submit" class="primary-button">Medya Kuruluşunu Ekle</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <div><p class="panel-kicker">YENİ İŞ</p><h2 id="taskModalTitle">Görev Oluştur</h2></div>
+          <button class="modal-close" id="closeTaskModal" type="button" aria-label="Kapat">×</button>
+        </div>
+        <form id="taskForm">
+          <label>Görev adı
+            <input name="title" required maxlength="80" placeholder="Örn. Basın açıklamasını hazırla" />
+          </label>
+          <div class="form-grid">
+            <label>Sorumlu
+              <select name="owner" required>
+                <option value="">Kişi seçin</option>
+                <option>Ayşe Çelik</option>
+                <option>Zeynep Kaya</option>
+                <option>Mert Can</option>
+                <option>Seda Kar</option>
+              </select>
+            </label>
+            <label>Son tarih
+              <input name="due" type="date" required />
+            </label>
+          </div>
+          <label>Durum
+            <select name="status" required>
+              <option value="Yapılacak">Yapılacak</option>
+              <option value="Devam ediyor">Devam ediyor</option>
+              <option value="Tamamlandı">Tamamlandı</option>
+            </select>
+          </label>
+          <label>Açıklama
+            <textarea name="description" rows="3" placeholder="Görevin kısa açıklaması (isteğe bağlı)"></textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelTaskModal">İptal</button>
+            <button type="submit" class="primary-button">Görevi Oluştur</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <div><p class="panel-kicker">TAKVİM</p><h2 id="calendarModalTitle">Yeni Etkinlik</h2></div>
+          <button class="modal-close" id="closeCalendarModal" type="button" aria-label="Kapat">×</button>
+        </div>
+        <form id="calendarForm">
+          <label>Etkinlik başlığı
+            <input name="title" required maxlength="60" placeholder="Örn. Basın toplantısı" />
+          </label>
+          <div class="form-grid">
+            <label>Tarih
+              <input name="date" id="calendarEventDate" type="date" required />
+            </label>
+            <label>Saat
+              <input name="time" type="time" value="09:30" required />
+            </label>
+          </div>
+          <label>Kanal veya ekip
+            <input name="owner" maxlength="40" placeholder="Örn. İletişim ekibi" />
+          </label>
+          <label>Açıklama
+            <textarea name="description" rows="3" placeholder="Etkinlik hakkında kısa bilgi"></textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelCalendarModal">İptal</button>
+            <button type="submit" class="primary-button">Etkinliği Ekle</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

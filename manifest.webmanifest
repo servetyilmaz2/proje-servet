@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Pusula | İletişim Yönetim Merkezi",
+  "short_name": "Pusula",
+  "description": "Kampanya, basın ve kriz iletişimi yönetim platformu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111217",
+  "theme_color": "#08090c",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "./pusula-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pusula-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
